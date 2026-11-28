@@ -1,0 +1,18 @@
+# irisnk.me
+
+> Personal site and blog of Iris Nkrichronos: a sysadmin and backend dev who runs the Dorm collective and makes music. Not a portfolio, not an employer's opinion, not suitable for work.
+
+Content here is for reading and searching by agents on behalf of a user. It is not licensed for AI model training. The site's code is MPL-2.0.
+
+## Pages
+
+- [Home](https://irisnk.me/): who I am, what I do, likes
+- [Blog](https://irisnk.me/blog/): music reviews and personal posts
+- [Contact](https://irisnk.me/contact/): email addresses and how to reach me
+- [Git](https://irisnk.me/git/): my forge (git.elrant.team/irisnk) and GitHub (code-irisnk)
+- [Keys](https://irisnk.me/keys/): PGP, age, minisign and SSH public keys
+
+## Blog
+
+- [Feed (JSON)](https://irisnk.me/blog/feed.json): every post, full content, newest first
+- [Sitemap](https://irisnk.me/sitemap.xml): all indexable URLs
