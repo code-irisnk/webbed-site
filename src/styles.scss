@@ -7,14 +7,15 @@
 }
 
 @import '@catppuccin/palette/css/catppuccin.css';
-@import '@fontsource-variable/rubik/wght.css';
-@import '@fontsource-variable/rubik/wght-italic.css';
-@import '@fontsource-variable/cabin/wght.css';
-@import '@fontsource-variable/cabin/wght-italic.css';
-@import '@fontsource-variable/crimson-pro/wght.css';
-@import '@fontsource-variable/crimson-pro/wght-italic.css';
-@import '@fontsource-variable/google-sans-code/wght.css';
-@import 'allo-font/allo.css';
+
+// Axes pinned to opsz 32 / wght 750 / ROND 100
+@font-face {
+  font-family: 'Allo';
+  src: url('/fonts/allo-latin-subset.woff2') format('woff2');
+  font-weight: 750;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Catppuccin Mocha Color Variables (Default Dark) */
 :root {
@@ -110,7 +111,7 @@ body {
 }
 
 body {
-  font-family: 'Rubik Variable', sans-serif;
+  font-family: 'Rubik', sans-serif;
   line-height: 1.6;
   font-size: clamp(1rem, 2vw, 1rem);
   word-break: break-word;
@@ -122,7 +123,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Cabin Variable', sans-serif;
+  font-family: 'Cabin', sans-serif;
   color: var(--ctp-mauve);
 }
 
@@ -275,7 +276,7 @@ section {
 
 /* Commit links, in the site footer and post "last updated" lines */
 .shasum {
-  font-family: 'Google Sans Code Variable', monospace;
+  font-family: 'Google Sans Code', monospace;
   color: var(--ctp-mauve);
 }
 
@@ -292,7 +293,7 @@ router-outlet {
   @include shared-styles.apply;
   margin: 0 auto;
   max-width: 40rem;
-  font-family: 'Crimson Pro Variable', serif;
+  font-family: 'Crimson Pro', serif;
   font-weight: normal;
   font-size: larger;
 }

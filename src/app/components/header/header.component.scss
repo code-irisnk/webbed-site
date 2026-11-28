@@ -65,12 +65,10 @@ header {
 }
 
 .wobble {
-  font-family: 'Allo', 'Rubik Variable', sans-serif;
+  font-family: 'Allo', 'Rubik', sans-serif;
   display: inline-block;
   animation: wobble 4s ease-in-out infinite;
-  font-variation-settings:
-    'wght' 750,
-    'ROND' 100;
+  font-weight: 750;
 }
 
 .wobble1 {

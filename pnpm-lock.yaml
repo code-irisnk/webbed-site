@@ -212,21 +212,6 @@ importers:
       '@catppuccin/palette':
         specifier: ^1.8.0
         version: 1.8.0
-      '@fontsource-variable/cabin':
-        specifier: ^5.3.0
-        version: 5.3.0
-      '@fontsource-variable/crimson-pro':
-        specifier: ^5.3.0
-        version: 5.3.0
-      '@fontsource-variable/google-sans-code':
-        specifier: ^5.3.2
-        version: 5.3.2
-      '@fontsource-variable/google-sans-flex':
-        specifier: ^5.3.2
-        version: 5.3.2
-      '@fontsource-variable/rubik':
-        specifier: ^5.3.0
-        version: 5.3.0
       allo-font:
         specifier: ^1.1.0
         version: 1.1.0
@@ -1079,21 +1064,6 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
-
-  '@fontsource-variable/cabin@5.3.0':
-    resolution: {integrity: sha512-VDe9LHdI/XrmYDPCgBVkY+9ZLxAZFrTD3KhpJ/I0y3Ug9uCMDiNr0uKRaI7l1s1InANj1xH/Nsc7mOjkFJfK9w==}
-
-  '@fontsource-variable/crimson-pro@5.3.0':
-    resolution: {integrity: sha512-CmtGOKsw1H/JcXOcncu8SWOnhWlyLaAMbCVlG9yR5kz95hrxYU3A1+0DxdRbz/MFhCJGxchgqwPxLAlL0cWvdQ==}
-
-  '@fontsource-variable/google-sans-code@5.3.2':
-    resolution: {integrity: sha512-kW4RcfoTTObtUWAhlh6hzs8LCDsBNLwVRPqjUIKMkEiabfR3SRGP0Y6erFKd9k1yaRppTSCLSVkxhPKpEW3QPg==}
-
-  '@fontsource-variable/google-sans-flex@5.3.2':
-    resolution: {integrity: sha512-y7k6vuO6ib6GdOns4Da7NungIK7W5PXblS+ObXyaHPcKNKNSmJrEFMzsMsIL2SINGjV3+knXzyGnyfcj4X44qw==}
-
-  '@fontsource-variable/rubik@5.3.0':
-    resolution: {integrity: sha512-yQUf8qle24MJYA+EuauyF+cqjjN6I715nGjitt3sGmwZA0XfA4fWJcLq1C/diREZl4Qzn1E80nLMc0ipC/a4Lg==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -6083,16 +6053,6 @@ snapshots:
       levn: 0.4.1
 
   '@exodus/bytes@1.16.0': {}
-
-  '@fontsource-variable/cabin@5.3.0': {}
-
-  '@fontsource-variable/crimson-pro@5.3.0': {}
-
-  '@fontsource-variable/google-sans-code@5.3.2': {}
-
-  '@fontsource-variable/google-sans-flex@5.3.2': {}
-
-  '@fontsource-variable/rubik@5.3.0': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true
