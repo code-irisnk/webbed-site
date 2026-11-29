@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
 import { BLOG_POSTS } from './pages/blog/blog-registry';
 import { ogResolver } from './services/og.resolver';
-import { PERSON_JSON_LD, blogPostingJsonLd } from './services/structured-data';
+import { BLOG_INDEX_JSON_LD, HOME_JSON_LD, blogPostingJsonLd } from './services/structured-data';
 
 export const routes: Routes = [
   {
     path: '',
     title: 'Iris Nkrichronos',
-    data: { jsonLd: PERSON_JSON_LD },
+    data: { jsonLd: HOME_JSON_LD },
     loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
   },
   {
@@ -28,6 +28,7 @@ export const routes: Routes = [
   {
     path: 'blog',
     title: 'Blog',
+    data: { jsonLd: BLOG_INDEX_JSON_LD },
     loadComponent: () => import('./pages/blog/blog.component').then((m) => m.BlogComponent),
   },
   ...BLOG_POSTS.map((post) => ({
