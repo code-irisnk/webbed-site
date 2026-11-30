@@ -27,8 +27,8 @@
   </button>
 
   <nav id="site-menu" class="menu" aria-label="Main" popover>
-    <a href="https://donate.irisnk.me/" target="_blank" rel="noopener noreferrer" [attr.tabindex]="null">Donate</a>
-    <a href="https://archive.irisnk.me/" target="_blank" rel="noopener noreferrer" [attr.tabindex]="null">Music</a>
+    <a [routerLink]="['support']" routerLinkActive="active" [attr.tabindex]="null">Support</a>
+    <a [routerLink]="['music']" routerLinkActive="active" [attr.tabindex]="null">Music</a>
     <a [routerLink]="['git']" routerLinkActive="active" [attr.tabindex]="null">Git</a>
     <a [routerLink]="['contact']" routerLinkActive="active" [attr.tabindex]="null">Contact</a>
     <a [routerLink]="['keys']" routerLinkActive="active" [attr.tabindex]="null">Keys</a>

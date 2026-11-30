@@ -26,6 +26,16 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/keys/keys.component').then((m) => m.KeysComponent),
   },
   {
+    path: 'support',
+    title: 'Support',
+    loadComponent: () => import('./pages/support/support.component').then((m) => m.SupportComponent),
+  },
+  {
+    path: 'music',
+    title: 'Music',
+    loadComponent: () => import('./pages/music/music.component').then((m) => m.MusicComponent),
+  },
+  {
     path: 'blog',
     title: 'Blog',
     data: { jsonLd: BLOG_INDEX_JSON_LD },
