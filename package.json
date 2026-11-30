@@ -58,7 +58,7 @@
     "ajv-draft-04": "^1.0.0",
     "ajv-formats": "^3.0.1",
     "angular-eslint": "^22.8.0",
-    "baseline-browser-mapping": "^2.11.39",
+    "baseline-browser-mapping": "^2.11.40",
     "browser-sync": "^3.0.4",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
