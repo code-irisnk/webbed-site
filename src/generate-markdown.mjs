@@ -8,7 +8,18 @@ const OUT_DIR = resolve('dist/webbed-site/browser');
 const SITE_URL = 'https://irisnk.me';
 const SKIP_DIRS = new Set(['404']);
 
-const turndown = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced' });
+// Mirrors the agent:* <meta> tags Cloudflare injects into HTML, so the markdown variant advertises search too
+const FRONT_MATTER = `---
+agent:
+  instructions: "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
+  endpoint: "${SITE_URL}/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+---
+
+`;
+
+const turndown =new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced' });
 
 function* indexFiles(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -48,7 +59,7 @@ for (const file of indexFiles(OUT_DIR)) {
     console.warn(`generate-markdown: no content for ${relative(OUT_DIR, file)}, skipped`);
     continue;
   }
-  writeFileSync(file.replace(/index\.html$/, 'index.md'), markdown);
+  writeFileSync(file.replace(/index\.html$/, 'index.md'), FRONT_MATTER + markdown);
   written++;
 }
 console.log(`generate-markdown: wrote ${written} files`);
