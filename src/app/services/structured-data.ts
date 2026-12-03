@@ -17,6 +17,7 @@ const personNode: JsonLd = {
   '@id': PERSON_ID,
   name: 'Iris Nkrichronos',
   alternateName: ['irisnk'],
+  email: 'self@irisnk.me',
   url: SITE_URL,
   image: {
     '@type': 'ImageObject',

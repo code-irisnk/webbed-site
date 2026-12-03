@@ -55,6 +55,12 @@ export const routes: Routes = [
     data: { noindex: true, unlisted: true },
     loadComponent: () => import('./pages/privacy/privacy.component').then((m) => m.PrivacyComponent),
   },
+  {
+    path: 'about',
+    title: 'About',
+    data: { noindex: true, unlisted: true },
+    loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
+  },
 
   {
     path: '404',
