@@ -107,6 +107,13 @@ const dormNode: JsonLd = {
   name: 'Dorm',
   url: 'https://friends.dorm.social/',
   founder: { '@id': PERSON_ID },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    email: 'irisnk@dorm.social',
+    contactType: 'systems administrator',
+    availableLanguage: 'en',
+    url: `${SITE_URL}/contact/`,
+  },
 };
 
 export const HOME_JSON_LD: JsonLd = {

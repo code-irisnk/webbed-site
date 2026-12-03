@@ -11,7 +11,7 @@
   Link: </llms.txt>; rel="describedby"; type="text/plain"
   Link: </blog/feed.json>; rel="alternate"; type="application/feed+json"
   Link: </blog/feed.xml>; rel="alternate"; type="application/rss+xml"
-  Link: </blog/atom.xml>; rel="alternate"; type="application/atom+xml
+  Link: </blog/atom.xml>; rel="alternate"; type="application/atom+xml"
   Link: </humans.txt>; rel="author"; type="text/plain"
   Link: </contact/>; rel="author"
 
@@ -25,7 +25,7 @@
 /blog/feed.xml
   Access-Control-Allow-Origin: *
 /blog/atom.xml
-  Access-Control-Allow-Origin:*
+  Access-Control-Allow-Origin: *
 /blog/feed.json
   Access-Control-Allow-Origin: *
 
