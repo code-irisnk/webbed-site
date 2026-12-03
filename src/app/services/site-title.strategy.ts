@@ -60,8 +60,8 @@ export class SiteTitleStrategy extends TitleStrategy {
 
     if (!script) {
       script = this.document.createElement('script');
-      script.id = 'page-jsonld';
       script.setAttribute('type', 'application/ld+json');
+      script.id = 'page-jsonld';
       this.document.head.appendChild(script);
     }
     script.textContent = JSON.stringify(data);
