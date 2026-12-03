@@ -92,6 +92,14 @@ export const BLOG_POSTS: BlogPostMeta[] = [
       import('./posts/i-like-music-2025/i-like-music-2025.component').then((m) => m.ILikeMusic2025PostComponent),
   },
   {
+    slug: 'favorite-albums',
+    title: 'Favorite Albums (pre-2026)',
+    date: '2026-12-03',
+    description: 'A living list of my favorite albums from each year before 2026.',
+    loadComponent: () =>
+      import('./posts/favorite-albums/favorite-albums.component').then((m) => m.FavoriteAlbumsPostComponent),
+  },
+  {
     slug: 'hello-world',
     title: 'Hello, World!',
     date: '2026-03-03',

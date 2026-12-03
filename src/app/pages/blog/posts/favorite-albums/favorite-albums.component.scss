@@ -1,0 +1,29 @@
+@use '../shared-styles' as *;
+
+.years {
+  list-style: none;
+  margin: 0.625rem 0 0;
+  padding: 0;
+
+  li {
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--ctp-surface0);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .year {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    color: var(--ctp-text);
+  }
+
+  .contenders {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.85em;
+    color: var(--ctp-subtext0);
+  }
+}
