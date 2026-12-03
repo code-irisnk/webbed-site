@@ -35,7 +35,3 @@
 /*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
-
-/md-404/*
-  Content-Type: text/markdown; charset=utf-8
-  X-Robots-Tag: noindex
