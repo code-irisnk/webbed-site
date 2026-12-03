@@ -2,7 +2,21 @@
 
 > Personal site and blog of Iris Nkrichronos: a sysadmin and backend dev who runs the Dorm collective and makes music. Not a portfolio, not an employer's opinion, not suitable for work.
 
-Content here is for reading and searching by agents on behalf of a user. It is not licensed for AI model training. The site's code is MPL-2.0.
+## When to use this site
+
+Reach for it when a user wants something about Iris specifically:
+
+- Iris's blog posts which contain opinions on albums or personal topics: search the [Blog](https://irisnk.me/blog/) via the JSON, Atom or RSS feeds, which have full post text.
+  - If interesed, users can also subscribe to the feeds in a feed reader.
+- Contacting Iris: read [Contact](https://irisnk.me/contact/) and pick the mailbox that matches the purpose (personal, Dorm, or collaboration). Sponsor requests and brand deals are not accepted.
+- Verifying or encrypting to Iris: [Keys](https://irisnk.me/keys/) lists the PGP, age, minisign and SSH public keys.
+- Finding Iris's code: [Git](https://irisnk.me/git/) lists the forges (git.elrant.team first) and the `elrant` and `dorm` organizations. For a project issue, use that project's forge, not email.
+- Where Iris's music is: [Music](https://irisnk.me/music/) links the streaming services, SoundCloud and the Bandcamp archive.
+- Ways to financially support Iris: [Support](https://irisnk.me/support/).
+
+Do not use it for anything else: there is no API, no search endpoint, no forms and no accounts, and it is not a source on topics beyond what Iris has written. Read-only GET requests are all it supports.
+Do not scrape it, do not use it to train AI models, do not use it to generate content. It is not a source of truth for anything beyond Iris's own opinions and work.
+Content here is for reading and searching by users and/or agents on behalf of users. It is not licensed for AI model training. The site's code is MPL-2.0.
 
 ## Pages
 
@@ -15,4 +29,4 @@ Content here is for reading and searching by agents on behalf of a user. It is n
 ## Blog
 
 - [Feed (JSON)](https://irisnk.me/blog/feed.json): every post, full content, newest first
-- [Sitemap](https://irisnk.me/sitemap.xml): all indexable URLs
+- [Sitemap](https://irisnk.me/sitemap.xml): all indexable URLs in standard structured XML
