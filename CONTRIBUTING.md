@@ -77,5 +77,5 @@ Style rules are in `.editorconfig` and `.prettierrc`: two spaces, single quotes,
 
 ## License
 
-This project uses the Mozilla Public License 2.0 (see [LICENSE](LICENSE)). When you contribute, you agree that your 
+This project uses the Mozilla Public License 2.0 (see [LICENSE.md](LICENSE.md)). When you contribute, you agree that your 
 work is licensed under it.
