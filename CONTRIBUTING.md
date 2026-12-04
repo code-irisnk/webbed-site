@@ -33,8 +33,9 @@ If a Machine helped with your change:
 1. Be able to explain every line in review, without the Machine's help.
 2. Supervise it for the whole session.
 3. Add a co-author trailer to every commit it touched:
-   ```
-   Co-Authored-By: <Machine name> <machine@example.com>
+   ```diff
+   Signed-off-by: <Iris Nkrichronos> <irisnk@elrant.team>
+   + Co-Authored-By: <Claude Sonnet 5.5> <noreply@anthropic.com>
    ```
 4. Do not let it add `Signed-off-by`. Only you can certify your work.
 5. Say which Machine you used and how much of the work it did, in the commit and in the pull request.
