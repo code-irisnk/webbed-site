@@ -360,3 +360,15 @@ h3 {
 p {
   text-wrap: pretty;
 }
+
+.link-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  text-align: left;
+}
+
+.link-list li > a {
+  margin-left: auto;
+  padding-left: 1rem;
+}
