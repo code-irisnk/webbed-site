@@ -1,6 +1,6 @@
 @use '../shared-styles' as *;
 
-#post {
+.e-content {
   p + p,
   p + details,
   details + p {
