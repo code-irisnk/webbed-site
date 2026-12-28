@@ -325,8 +325,8 @@ importers:
         specifier: ^5.5.7
         version: 5.5.7(eslint-config-prettier@10.2.0(eslint@10.17.0(supports-color@8.1.1)))(eslint@10.17.0(supports-color@8.1.1))(prettier@3.10.3)
       jasmine-core:
-        specifier: ~7.0.2
-        version: 7.0.2
+        specifier: ~7.1.0
+        version: 7.1.0
       jest:
         specifier: ^30.5.2
         version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)
@@ -356,7 +356,7 @@ importers:
         version: 5.1.0(karma@6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
       karma-jasmine-html-reporter:
         specifier: ~2.3.0
-        version: 2.3.0(jasmine-core@7.0.2)(karma-jasmine@5.1.0(karma@6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)))(karma@6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
+        version: 2.3.0(jasmine-core@7.1.0)(karma-jasmine@5.1.0(karma@6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)))(karma@6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -3735,8 +3735,8 @@ packages:
   jasmine-core@4.6.1:
     resolution: {integrity: sha512-VYz/BjjmC3klLJlLwA4Kw8ytk0zDSmbbDLNs794VnWmkcCB7I9aAL/D48VNQtmITyPvea2C3jdUMfc3kAoy0PQ==}
 
-  jasmine-core@7.0.2:
-    resolution: {integrity: sha512-YMVijt84KPQQFm1db1AQAxTXfq0k3wU06OkepLViljURFqiRQ7EYYX2eUAshhUv9fA9t1E2N65GrdqvupA9VPQ==}
+  jasmine-core@7.1.0:
+    resolution: {integrity: sha512-1/3PQ6jz1bFE+rBBiOtx51lvmgC8ZZyc/53aQ78yFwr7EehR2y8nhEAA/LfDKGVlHDHT/uf+jwsE05m3Uheezg==}
 
   jest-changed-files@30.5.1:
     resolution: {integrity: sha512-0+bvMM/ENhDI29Z8q1r4HxiDIi4G5tnBmSw4esfPQoj9q8Nik7KIyuxHkTVnnniJQf05SxpGaKDQ+4h28ynGPg==}
@@ -8727,7 +8727,7 @@ snapshots:
 
   jasmine-core@4.6.1: {}
 
-  jasmine-core@7.0.2: {}
+  jasmine-core@7.1.0: {}
 
   jest-changed-files@30.5.1:
     dependencies:
@@ -9176,9 +9176,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  karma-jasmine-html-reporter@2.3.0(jasmine-core@7.0.2)(karma-jasmine@5.1.0(karma@6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)))(karma@6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)):
+  karma-jasmine-html-reporter@2.3.0(jasmine-core@7.1.0)(karma-jasmine@5.1.0(karma@6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)))(karma@6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)):
     dependencies:
-      jasmine-core: 7.0.2
+      jasmine-core: 7.1.0
       karma: 6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       karma-jasmine: 5.1.0(karma@6.4.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
 
