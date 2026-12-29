@@ -2,9 +2,23 @@
   <section>
     <div class="eighty-eight-grid">
       @for (badge of badges; track badge) {
-        <a class="eighty-eight" [href]="badge.href || null">
-          <img [src]="badge.src" width="88" height="31" [alt]="badge.alt" loading="lazy" decoding="async" />
-        </a>
+        @if (isSelfBadge(badge)) {
+          <button
+            type="button"
+            class="eighty-eight self-badge"
+            (click)="copyLinkBack($event)"
+            title="Click to copy 88x31 HTML"
+            aria-label="Copy irisnk 88x31 button HTML">
+            <img [src]="badge.src" width="88" height="31" [alt]="badge.alt" loading="lazy" decoding="async" />
+            @if (copied()) {
+              <span class="copied-overlay" aria-live="polite">Copied!</span>
+            }
+          </button>
+        } @else {
+          <a class="eighty-eight" [attr.href]="badge.href || null">
+            <img [src]="badge.src" width="88" height="31" [alt]="badge.alt" loading="lazy" decoding="async" />
+          </a>
+        }
       }
     </div>
   </section>

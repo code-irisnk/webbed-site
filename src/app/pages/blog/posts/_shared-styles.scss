@@ -94,14 +94,12 @@
   p {
     margin: 0;
   }
-  .back {
-    text-decoration: none;
-    &:hover {
-      text-decoration: underline dashed;
-    }
-    &:active {
-      text-decoration: underline solid;
-    }
+  .back,
+  br:has(+ br + .back),
+  br:has(+ .back),
+  .back + br,
+  .back + br + br {
+    display: none;
   }
   .source {
     color: var(--ctp-text);

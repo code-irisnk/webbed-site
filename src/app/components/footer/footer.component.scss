@@ -16,3 +16,17 @@ footer a {
 footer a:hover {
   color: var(--ctp-mauve-dim);
 }
+
+.theme-link {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ctp-mauve);
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ctp-mauve-dim);
+  }
+}

@@ -31,11 +31,13 @@ function* indexFiles(dir) {
   }
 }
 
-function toMarkdown(html) {
+export function toMarkdown(html) {
   const { document } = new JSDOM(html).window;
   const main = document.querySelector('main#main') ?? document.querySelector('main');
   if (!main) return null;
-  main.querySelectorAll('script, style, noscript, template, [aria-hidden="true"]').forEach((el) => el.remove());
+  main.querySelectorAll('script, style, noscript, template, [aria-hidden="true"], article.post a.back').forEach((el) =>
+    el.remove(),
+  );
   // 88x31s are for humans only
   main.querySelectorAll('img[src*="/88x31/"]').forEach((el) => el.remove());
   main.querySelectorAll('a').forEach((el) => {
@@ -52,14 +54,20 @@ function toMarkdown(html) {
   return text ? `${text}\n` : null;
 }
 
-let written = 0;
-for (const file of indexFiles(OUT_DIR)) {
-  const markdown = toMarkdown(readFileSync(file, 'utf8'));
-  if (!markdown || markdown.length < 20) {
-    console.warn(`generate-markdown: no content for ${relative(OUT_DIR, file)}, skipped`);
-    continue;
+export function generateMarkdown() {
+  let written = 0;
+  for (const file of indexFiles(OUT_DIR)) {
+    const markdown = toMarkdown(readFileSync(file, 'utf8'));
+    if (!markdown || markdown.length < 20) {
+      console.warn(`generate-markdown: no content for ${relative(OUT_DIR, file)}, skipped`);
+      continue;
+    }
+    writeFileSync(file.replace(/index\.html$/, 'index.md'), FRONT_MATTER + markdown);
+    written++;
   }
-  writeFileSync(file.replace(/index\.html$/, 'index.md'), FRONT_MATTER + markdown);
-  written++;
+  console.log(`generate-markdown: wrote ${written} files`);
 }
-console.log(`generate-markdown: wrote ${written} files`);
+
+if (process.argv[1]?.endsWith('generate-markdown.mjs')) {
+  generateMarkdown();
+}

@@ -1,3 +1,14 @@
+.ssh-heading {
+  font-size: 1.15rem;
+  margin: 0.75rem 0 0.5rem;
+  text-align: left;
+}
+
+.key-name {
+  font-size: 0.85rem;
+  color: var(--ctp-subtext1);
+}
+
 .key-item::before {
   content: none;
 }

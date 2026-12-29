@@ -59,4 +59,18 @@
       <a href="https://archive.irisnk.me/" target="_blank" rel="noopener noreferrer">archive.irisnk.me</a>
     </li>
   </ul>
+
+  @if (featuredTrack; as track) {
+    <hr />
+    <ul class="release-list">
+      <li>
+        <a [href]="featuredTrackUrl" target="_blank" rel="noopener noreferrer" class="release-title">{{
+          track.title
+        }}</a>
+        <span class="release-meta">
+          <time [attr.datetime]="track.date">{{ track.date | date: 'mediumDate' }}</time>
+        </span>
+      </li>
+    </ul>
+  }
 </section>

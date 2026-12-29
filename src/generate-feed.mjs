@@ -11,9 +11,9 @@ const today = new Date();
 
 const siteUrl = 'https://irisnk.me';
 
-const normalizeRelativeUrl = (url) => (url.startsWith('/') ? `${siteUrl}${url}` : url);
+export const normalizeRelativeUrl = (url) => (url.startsWith('/') ? `${siteUrl}${url}` : url);
 
-const sanitizeFeedHtml = (html, postUrl) => {
+export const sanitizeFeedHtml = (html, postUrl) => {
   // Remove Angular specific junk; the feed item already carries the title and date, so drop the post header
   const normalized = html
     .replace(/<header class="post-header">[\s\S]*?<\/header>/, '')
@@ -73,62 +73,8 @@ const sanitizeFeedHtml = (html, postUrl) => {
   });
 };
 
-const feed = new Feed({
-  title: 'irisnk.me',
-  description: 'A nerd talks about music, computers and stuff.',
-  id: siteUrl + '/',
-  link: siteUrl + '/',
-  language: 'en',
-  image: siteUrl + '/favicon/android-chrome-192x192.png',
-  favicon: siteUrl + '/favicon/android-chrome-192x192.png',
-  copyright: `${today.getFullYear()} Iris Nkrichronos`,
-  updated: today,
-  generator: 'git.elrant.team/irisnk/webbed-site',
-  feedLinks: {
-    rss: `${siteUrl}/blog/feed.xml`,
-    atom: `${siteUrl}/blog/atom.xml`,
-    json: `${siteUrl}/blog/feed.json`,
-  },
-  author: {
-    name: 'Iris Nkrichronos',
-    email: 'the@irisnk.me',
-    link: siteUrl,
-  },
-});
-
-for (const post of BLOG_POSTS) {
-  const url = `${siteUrl}/blog/${post.slug}`;
-  const postDate = new Date(post.date);
-  const htmlPath = `src/app/pages/blog/posts/${post.slug}/${post.slug}.component.html`;
-  const htmlContent = fs.readFileSync(htmlPath, 'utf8');
-
-  const item = {
-    title: post.title,
-    id: url,
-    link: url,
-    description: post.description,
-    content: sanitizeFeedHtml(htmlContent, url),
-    date: postDate,
-    published: postDate,
-    author: [
-      {
-        name: 'Iris Nkrichronos',
-        email: 'the@irisnk.me',
-        link: siteUrl,
-      },
-    ],
-  };
-
-  if (post.ogImage) {
-    item.image = post.ogImage;
-  }
-
-  feed.addItem(item);
-}
-
-fs.writeFileSync(xmlFilename, feed.rss2());
 // The feed library only emits JSON Feed 1.0; 1.1 renames `author` to `authors`.
-const toJsonFeed11 = (json) => {
+export const toJsonFeed11 = (json) => {
   const upgradeAuthor = ({ author, ...rest }) => (author ? { ...rest, authors: [author] } : rest);
   const { items, ...feedMeta } = JSON.parse(json);
   return JSON.stringify(
@@ -138,5 +84,66 @@ const toJsonFeed11 = (json) => {
   );
 };
 
-fs.writeFileSync(jsonFilename, toJsonFeed11(feed.json1()));
-fs.writeFileSync(atomFilename, feed.atom1());
+export function generateFeeds() {
+  const today = new Date();
+  const feed = new Feed({
+    title: 'irisnk.me',
+    description: 'A nerd talks about music, computers and stuff.',
+    id: siteUrl + '/',
+    link: siteUrl + '/',
+    language: 'en',
+    image: siteUrl + '/favicon/android-chrome-192x192.png',
+    favicon: siteUrl + '/favicon/android-chrome-192x192.png',
+    copyright: `${today.getFullYear()} Iris Nkrichronos`,
+    updated: today,
+    generator: 'git.elrant.team/irisnk/webbed-site',
+    feedLinks: {
+      rss: `${siteUrl}/blog/feed.xml`,
+      atom: `${siteUrl}/blog/atom.xml`,
+      json: `${siteUrl}/blog/feed.json`,
+    },
+    author: {
+      name: 'Iris Nkrichronos',
+      email: 'the@irisnk.me',
+      link: siteUrl,
+    },
+  });
+
+  for (const post of BLOG_POSTS) {
+    const url = `${siteUrl}/blog/${post.slug}`;
+    const postDate = new Date(post.date);
+    const htmlPath = `src/app/pages/blog/posts/${post.slug}/${post.slug}.component.html`;
+    const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+
+    const item = {
+      title: post.title,
+      id: url,
+      link: url,
+      description: post.description,
+      content: sanitizeFeedHtml(htmlContent, url),
+      date: postDate,
+      published: postDate,
+      author: [
+        {
+          name: 'Iris Nkrichronos',
+          email: 'the@irisnk.me',
+          link: siteUrl,
+        },
+      ],
+    };
+
+    if (post.ogImage) {
+      item.image = post.ogImage;
+    }
+
+    feed.addItem(item);
+  }
+
+  fs.writeFileSync(xmlFilename, feed.rss2());
+  fs.writeFileSync(jsonFilename, toJsonFeed11(feed.json1()));
+  fs.writeFileSync(atomFilename, feed.atom1());
+}
+
+if (process.argv[1]?.endsWith('generate-feed.mjs')) {
+  generateFeeds();
+}

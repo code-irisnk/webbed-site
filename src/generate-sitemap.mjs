@@ -9,7 +9,7 @@ const OUTPUT_FILE = join('src', 'app', 'assets', 'sitemap.xml');
 
 const moduleCache = new Map();
 
-function escapeXml(value) {
+export function escapeXml(value) {
   return value
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -18,7 +18,7 @@ function escapeXml(value) {
     .replaceAll("'", '&apos;');
 }
 
-function normalizeRoute(route) {
+export function normalizeRoute(route) {
   const trimmed = route.trim();
 
   if (!trimmed) return null;
@@ -28,7 +28,7 @@ function normalizeRoute(route) {
   return withLeadingSlash === '/' ? '/' : withLeadingSlash.replace(/\/+$/, '');
 }
 
-function toAbsoluteUrl(baseUrl, route) {
+export function toAbsoluteUrl(baseUrl, route) {
   const normalizedBase = baseUrl.replace(/\/+$/, '');
   return route === '/' ? `${normalizedBase}/` : `${normalizedBase}${route}/`;
 }
@@ -116,7 +116,7 @@ function loadTsModule(filePath) {
   return module.exports;
 }
 
-function joinPaths(parent, child) {
+export function joinPaths(parent, child) {
   const left = parent.replace(/^\/+|\/+$/g, '');
   const right = child.replace(/^\/+|\/+$/g, '');
 
@@ -127,7 +127,7 @@ function joinPaths(parent, child) {
   return `/${left}/${right}`;
 }
 
-function collectRoutes(routeDefs, parentPath = '') {
+export function collectRoutes(routeDefs, parentPath = '') {
   const results = [];
 
   for (const route of routeDefs ?? []) {
@@ -153,32 +153,47 @@ function collectRoutes(routeDefs, parentPath = '') {
   return results;
 }
 
-const { routes } = loadTsModule(ROUTES_FILE);
-const { BLOG_POSTS } = loadTsModule(resolve('src/app/pages/blog/blog-registry.ts'));
+export function buildSitemapXml(routeDefs, blogPosts, baseUrl = BASE_URL) {
+  const lastmods = new Map(blogPosts.map((post) => [`/blog/${post.slug}`, post.date]));
+  if (blogPosts.length > 0) {
+    lastmods.set(
+      '/blog',
+      blogPosts
+        .map((post) => post.date)
+        .sort()
+        .at(-1),
+    );
+  }
 
-const lastmods = new Map(BLOG_POSTS.map((post) => [`/blog/${post.slug}`, post.date]));
-lastmods.set(
-  '/blog',
-  BLOG_POSTS.map((post) => post.date)
-    .sort()
-    .at(-1),
-);
+  const uniqueRoutes = [...new Set(collectRoutes(routeDefs))];
 
-const uniqueRoutes = [...new Set(collectRoutes(routes))];
-
-const xml = `<?xml version="1.0" encoding="UTF-8"?>
+  return {
+    routeCount: uniqueRoutes.length,
+    xml: `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${uniqueRoutes
   .map(
     (route) => `  <url>
-    <loc>${escapeXml(toAbsoluteUrl(BASE_URL, route))}</loc>${lastmods.has(route) ? `\n    <lastmod>${lastmods.get(route)}</lastmod>` : ''}
+    <loc>${escapeXml(toAbsoluteUrl(baseUrl, route))}</loc>${lastmods.has(route) ? `\n    <lastmod>${lastmods.get(route)}</lastmod>` : ''}
   </url>`,
   )
   .join('\n')}
 </urlset>
-`;
+`,
+  };
+}
 
-mkdirSync(dirname(OUTPUT_FILE), { recursive: true });
-writeFileSync(OUTPUT_FILE, xml, 'utf8');
+export function generateSitemap() {
+  const { routes } = loadTsModule(ROUTES_FILE);
+  const { BLOG_POSTS } = loadTsModule(resolve('src/app/pages/blog/blog-registry.ts'));
+  const { xml, routeCount } = buildSitemapXml(routes, BLOG_POSTS);
 
-console.log(`Generated ${OUTPUT_FILE} with ${uniqueRoutes.length} routes.`);
+  mkdirSync(dirname(OUTPUT_FILE), { recursive: true });
+  writeFileSync(OUTPUT_FILE, xml, 'utf8');
+
+  console.log(`Generated ${OUTPUT_FILE} with ${routeCount} routes.`);
+}
+
+if (process.argv[1]?.endsWith('generate-sitemap.mjs')) {
+  generateSitemap();
+}

@@ -17,8 +17,9 @@
   font-display: swap;
 }
 
-/* Catppuccin Mocha Color Variables (Default Dark) */
-:root {
+@mixin ctp-mocha {
+  color-scheme: dark;
+
   /* Map to Mocha (Dark) by default */
   --ctp-base: var(--ctp-mocha-base);
   --ctp-mantle: var(--ctp-mocha-mantle);
@@ -52,6 +53,49 @@
   /* Custom */
   --ctp-mauve-dim: #b4a5dc;
   --link-visited: #ddb6f2;
+}
+
+@mixin ctp-latte {
+  color-scheme: light;
+
+  /* Map to Latte (Light) */
+  --ctp-base: var(--ctp-latte-base);
+  --ctp-mantle: var(--ctp-latte-mantle);
+  --ctp-crust: var(--ctp-latte-crust);
+  --ctp-surface0: var(--ctp-latte-surface0);
+  --ctp-surface1: var(--ctp-latte-surface1);
+  --ctp-surface2: var(--ctp-latte-surface2);
+  --ctp-overlay0: var(--ctp-latte-overlay0);
+  --ctp-overlay1: var(--ctp-latte-overlay1);
+  --ctp-overlay2: var(--ctp-latte-overlay2);
+  --ctp-text: var(--ctp-latte-text);
+  --ctp-subtext0: var(--ctp-latte-subtext1);
+  --ctp-subtext1: var(--ctp-latte-subtext1);
+
+  /* Accents */
+  --ctp-mauve: #7229c9;
+  --ctp-red: var(--ctp-latte-red);
+  --ctp-blue: var(--ctp-latte-blue);
+  --ctp-green: var(--ctp-latte-green);
+  --ctp-yellow: var(--ctp-latte-yellow);
+  --ctp-pink: var(--ctp-latte-pink);
+  --ctp-teal: var(--ctp-latte-teal);
+  --ctp-lavender: var(--ctp-latte-lavender);
+  --ctp-rosewater: var(--ctp-latte-rosewater);
+  --ctp-flamingo: var(--ctp-latte-flamingo);
+  --ctp-maroon: var(--ctp-latte-maroon);
+  --ctp-peach: var(--ctp-latte-peach);
+  --ctp-sapphire: var(--ctp-latte-sapphire);
+  --ctp-sky: var(--ctp-latte-sky);
+
+  /* Custom */
+  --ctp-mauve-dim: #4f2a8f;
+  --link-visited: #5b2a9a;
+}
+
+/* Catppuccin Mocha Color Variables (Default Dark) */
+:root {
+  @include ctp-mocha;
 
   --radius: 12px;
   --radius-sm: 8px;
@@ -62,43 +106,29 @@
 
 /* Catppuccin Latte Color Variables (Light) */
 @media (prefers-color-scheme: light) {
-  :root {
-    /* Map to Latte (Light) */
-    --ctp-base: var(--ctp-latte-base);
-    --ctp-mantle: var(--ctp-latte-mantle);
-    --ctp-crust: var(--ctp-latte-crust);
-    --ctp-surface0: var(--ctp-latte-surface0);
-    --ctp-surface1: var(--ctp-latte-surface1);
-    --ctp-surface2: var(--ctp-latte-surface2);
-    --ctp-overlay0: var(--ctp-latte-overlay0);
-    --ctp-overlay1: var(--ctp-latte-overlay1);
-    --ctp-overlay2: var(--ctp-latte-overlay2);
-    --ctp-text: var(--ctp-latte-text);
-    --ctp-subtext0: var(--ctp-latte-subtext0);
-    --ctp-subtext1: var(--ctp-latte-subtext1);
-
-    /* Accents */
-    --ctp-mauve: var(--ctp-latte-mauve);
-    --ctp-red: var(--ctp-latte-red);
-    --ctp-blue: var(--ctp-latte-blue);
-    --ctp-green: var(--ctp-latte-green);
-    --ctp-yellow: var(--ctp-latte-yellow);
-    --ctp-pink: var(--ctp-latte-pink);
-    --ctp-teal: var(--ctp-latte-teal);
-    --ctp-lavender: var(--ctp-latte-lavender);
-    --ctp-rosewater: var(--ctp-latte-rosewater);
-    --ctp-flamingo: var(--ctp-latte-flamingo);
-    --ctp-maroon: var(--ctp-latte-maroon);
-    --ctp-peach: var(--ctp-latte-peach);
-    --ctp-sapphire: var(--ctp-latte-sapphire);
-    --ctp-sky: var(--ctp-latte-sky);
-
-    /* Custom */
-    --ctp-mauve: #7229c9;
-    --ctp-subtext0: var(--ctp-latte-subtext1);
-    --ctp-mauve-dim: #4f2a8f;
-    --link-visited: #5b2a9a;
+  :root:not([data-theme='dark']) {
+    @include ctp-latte;
   }
+}
+
+:root[data-theme='light'] {
+  @include ctp-latte;
+}
+
+:root[data-theme='dark'] {
+  @include ctp-mocha;
+}
+
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    fill 0.5s ease,
+    stroke 0.5s ease !important;
 }
 
 html,

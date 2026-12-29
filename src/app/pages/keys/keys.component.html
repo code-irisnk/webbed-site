@@ -25,10 +25,11 @@
   </section>
 
   <hr />
+  <h2 class="ssh-heading">SSH</h2>
   <ul class="dotted-list">
     @for (key of sshKeys; track key.name) {
       <li class="key-item">
-        <strong>{{ key.name }}</strong>
+        <strong class="key-name">{{ key.name }}</strong>
         <code class="ssh-key" translate="no">{{ key.key }}</code>
       </li>
     }

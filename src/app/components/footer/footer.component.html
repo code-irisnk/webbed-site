@@ -12,6 +12,13 @@
         commitSha
       }}</a>
     </span>
-    - Built with Love and Coffee.
+    - Built with Love and Coffee. -
+    <button
+      type="button"
+      class="theme-link"
+      (click)="theme.toggle()"
+      [attr.aria-label]="theme.theme() === 'light' ? 'Switch to Mocha dark theme' : 'Switch to Latte light theme'">
+      {{ theme.theme() === 'light' ? 'Switch to Mocha' : 'Switch to Latte' }}
+    </button>
   </p>
 </footer>
