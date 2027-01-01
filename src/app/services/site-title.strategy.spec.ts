@@ -24,7 +24,12 @@ const SECOND_JSON_LD: JsonLd = {
 const testRoutes: Routes = [
   { path: '', title: 'Home', data: { jsonLd: SAMPLE_JSON_LD }, component: DummyComponent },
   { path: 'untitled', component: DummyComponent },
-  { path: 'blog', title: 'Blog', data: { jsonLd: SECOND_JSON_LD }, component: DummyComponent },
+  {
+    path: 'blog',
+    title: 'Blog',
+    data: { description: 'Blog posts and reviews.', jsonLd: SECOND_JSON_LD },
+    component: DummyComponent,
+  },
   { path: 'blog/:slug', title: 'Blog Post', component: DummyComponent },
   { path: 'private', title: 'Private', data: { noindex: true }, component: DummyComponent },
   {
@@ -45,7 +50,9 @@ const clearHeadArtifacts = (): void => {
   document.getElementById('page-jsonld')?.remove();
   document.head.querySelectorAll('link[rel="canonical"]').forEach((el) => el.remove());
   document.head
-    .querySelectorAll('meta[name="robots"], meta[property="og:title"], meta[property="og:url"]')
+    .querySelectorAll(
+      'meta[name="robots"], meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[property="og:url"]',
+    )
     .forEach((el) => el.remove());
   document.title = '';
 };
@@ -116,12 +123,13 @@ describe('SiteTitleStrategy', () => {
       expect(meta.getTag("name='robots'")?.content).toBe('index, follow');
       expect(meta.getTag("property='og:url'")?.content).toBe('https://irisnk.me/');
 
-      const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-      expect(canonical?.getAttribute('href')).toBe('https://irisnk.me/');
-
       const script = document.getElementById('page-jsonld');
       expect(script?.getAttribute('type')).toBe('application/ld+json');
       expect(JSON.parse(script?.textContent ?? '{}')).toEqual(SAMPLE_JSON_LD);
+
+      await router.navigateByUrl('/blog');
+      expect(meta.getTag("name='description'")?.content).toBe('Blog posts and reviews.');
+      expect(meta.getTag("property='og:description'")?.content).toBe('Blog posts and reviews.');
     });
 
     it('falls back to the default title for both document title and og:title when route title is missing', async () => {

@@ -50,6 +50,7 @@ export const sanitizeFeedHtml = (html, postUrl) => {
       'li',
       'ol',
       'p',
+      'picture',
       'q',
       'section',
       'span',

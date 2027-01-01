@@ -24,6 +24,11 @@ export class SiteTitleStrategy extends TitleStrategy {
     this.meta.updateTag({ property: 'og:title', content: title });
 
     const data = this.deepestData(snapshot);
+    const description = data['description'] as string | undefined;
+    if (description) {
+      this.meta.updateTag({ name: 'description', content: description });
+      this.meta.updateTag({ property: 'og:description', content: description });
+    }
     this.setJsonLd((data['jsonLd'] as JsonLd | undefined) ?? null);
 
     if (data['noindex']) {

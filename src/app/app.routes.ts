@@ -13,32 +13,50 @@ export const routes: Routes = [
   {
     path: 'git',
     title: 'Git',
+    data: {
+      description: 'Git forges and repositories.',
+    },
     loadComponent: () => import('./pages/git/git.component').then((m) => m.GitComponent),
   },
   {
     path: 'contact',
     title: 'Contact',
+    data: {
+      description: 'How to contact me.',
+    },
     loadComponent: () => import('./pages/contact/contact.component').then((m) => m.ContactComponent),
   },
   {
     path: 'keys',
     title: 'Keys',
+    data: {
+      description: 'PGP, SSH, age and minisign public keys.',
+    },
     loadComponent: () => import('./pages/keys/keys.component').then((m) => m.KeysComponent),
   },
   {
     path: 'support',
     title: 'Support',
+    data: {
+      description: 'Buy me a coffee or something.',
+    },
     loadComponent: () => import('./pages/support/support.component').then((m) => m.SupportComponent),
   },
   {
     path: 'music',
     title: 'Music',
+    data: {
+      description: 'I make music and you could listen to it, I guess.',
+    },
     loadComponent: () => import('./pages/music/music.component').then((m) => m.MusicComponent),
   },
   {
     path: 'blog',
     title: 'Blog',
-    data: { jsonLd: BLOG_INDEX_JSON_LD },
+    data: {
+      description: 'Music reviews and random musings.',
+      jsonLd: BLOG_INDEX_JSON_LD,
+    },
     loadComponent: () => import('./pages/blog/blog.component').then((m) => m.BlogComponent),
   },
   ...BLOG_POSTS.map((post) => ({

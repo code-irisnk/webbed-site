@@ -1,5 +1,6 @@
 /*
   ! Access-Control-Allow-Origin
+  Vary: Accept
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Cross-Origin-Opener-Policy: same-origin
@@ -7,7 +8,7 @@
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://updog.dorm.social https://breadandpuppet.org; frame-src https://bandcamp.com https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /
-  Link: </llms.txt>; rel="describedby"; type="text/plain"
+  Link: </llms.txt>; rel="describedby"; type="text/markdown"
   Link: </blog/feed.json>; rel="alternate"; type="application/feed+json"
   Link: </blog/feed.xml>; rel="alternate"; type="application/rss+xml"
   Link: </blog/atom.xml>; rel="alternate"; type="application/atom+xml"
@@ -27,9 +28,6 @@
   Access-Control-Allow-Origin: *
 /blog/feed.json
   Access-Control-Allow-Origin: *
-
-/*
-  Vary: Accept
 
 /*.md
   Content-Type: text/markdown; charset=utf-8
