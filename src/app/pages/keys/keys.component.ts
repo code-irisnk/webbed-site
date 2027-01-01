@@ -7,25 +7,8 @@ import { Component } from '@angular/core';
 })
 export class KeysComponent {
   sshKeys = [
-    {
-      name: 'ruthenium',
-      key: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGGMUu6ji793lCGuzl78QsgwbqVL1feGgi3catBmPBTZ',
-      comment: 'irisnk@ruthenium',
-    },
-    {
-      name: 'token2/ruthenium',
-      key: 'sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAII4NAvLYAqM5IEtKaHFoJBqGibjpVad3iPkucVQmHrnMAAAADXNzaDpydXRoZW5pdW0=',
-      comment: 'token2@ruthenium',
-    },
-    {
-      key: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2kwkj+q8z11XViFyez5LhhRsjUKjf6PpoakxovaApA',
-      comment: 'u0_a351@localhost',
-      name: 'onyx',
-    },
-    {
-      name: 'PGP',
-      key: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG4ztjl0IHF83b4YcqMNxK/JBxTOggnzBJ5g2yQpCbM+',
-      comment: 'openpgp:0xDB3D4BFC',
-    },
+    { name: 'token2/ruthenium', file: '/index/ssh/token2-ruthenium.pub' },
+    { name: 'ruthenium', file: '/index/ssh/ruthenium.pub' },
+    { name: 'onyx', file: '/index/ssh/onyx.pub' },
   ];
 }

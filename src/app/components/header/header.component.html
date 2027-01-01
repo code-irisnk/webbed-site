@@ -1,6 +1,6 @@
 <header>
   <div class="header-left h-card">
-    <a [routerLink]="['']" class="home-link u-url" aria-label="Iris, home page">
+    <a [routerLink]="['']" class="home-link u-url u-uid" rel="me" aria-label="Iris, home page">
       <img
         id="profile-picture"
         class="u-photo"
@@ -11,12 +11,10 @@
         width="512"
         height="512"
         priority="" />
-      <span id="wobble" class="p-name" aria-hidden="true">
-        <span class="wobble wobble1">I</span>
-        <span class="wobble wobble2">r</span>
-        <span class="wobble wobble3">i</span>
-        <span class="wobble wobble4">s</span>
-      </span>
+      <span id="wobble" class="p-name" aria-hidden="true"
+        ><span class="wobble wobble1">I</span><span class="wobble wobble2">r</span><span class="wobble wobble3">i</span
+        ><span class="wobble wobble4">s</span></span
+      >
     </a>
   </div>
 

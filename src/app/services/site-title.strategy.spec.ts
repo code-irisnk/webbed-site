@@ -31,7 +31,12 @@ const testRoutes: Routes = [
     path: 'nested',
     data: { jsonLd: SAMPLE_JSON_LD },
     children: [
-      { path: 'hidden', title: 'Hidden Child', data: { noindex: true, jsonLd: SECOND_JSON_LD }, component: DummyComponent },
+      {
+        path: 'hidden',
+        title: 'Hidden Child',
+        data: { noindex: true, jsonLd: SECOND_JSON_LD },
+        component: DummyComponent,
+      },
     ],
   },
 ];

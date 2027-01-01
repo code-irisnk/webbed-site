@@ -17,7 +17,9 @@ describe('deploy', () => {
     it('inserts commitShaFull right after commitSha when missing', () => {
       const input = `export const environment = {\n  commitSha: 'DEV',\n};\n`;
       const output = rewriteEnvironmentContent(input, 'abc1234', 'abc1234567890');
-      expect(output).toBe(`export const environment = {\n  commitSha: 'abc1234',\n  commitShaFull: 'abc1234567890',\n};\n`);
+      expect(output).toBe(
+        `export const environment = {\n  commitSha: 'abc1234',\n  commitShaFull: 'abc1234567890',\n};\n`,
+      );
     });
   });
 

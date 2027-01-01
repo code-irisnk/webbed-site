@@ -4,34 +4,6 @@
   text-align: left;
 }
 
-.key-name {
-  font-size: 0.85rem;
-  color: var(--ctp-subtext1);
-}
-
-.key-item::before {
-  content: none;
-}
-
-.key-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 0.75rem;
-}
-
-.ssh-key {
-  font-family: 'Google Sans Code', monospace;
-  font-size: 0.85rem;
-  overflow-wrap: anywhere;
-  user-select: all;
-}
-
-.hint {
-  font-size: 0.85rem;
-  color: var(--ctp-subtext0);
-}
-
 hr {
   margin: 1rem auto;
   width: 100%;

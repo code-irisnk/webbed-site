@@ -1,7 +1,8 @@
-<section class="info center column">
-  <h1 class="page-title">Blog</h1>
+<section class="info center column h-feed">
+  <h1 class="page-title p-name">Blog</h1>
+  <a class="p-author h-card sr-only" rel="author" href="https://irisnk.me/">Iris Nkrichronos</a>
   <div class="little-wrapper">
-    <p class="explainer">100% human rants and thoughts.<br />Free, without cookies, never sponsored.</p>
+    <p class="explainer p-summary">100% human rants and thoughts.<br />Free, without cookies, never sponsored.</p>
     <div class="icons">
       <a href="/blog/feed.xml" download type="application/rss+xml" title="RSS feed" aria-label="RSS feed">
         <svg
@@ -52,12 +53,12 @@
   <hr />
   <ul class="dotted-list">
     @for (post of posts; track post.slug) {
-      <li>
-        <a [routerLink]="['/blog', post.slug]" class="post-link">{{ post.title }}</a>
+      <li class="h-entry">
+        <a [routerLink]="['/blog', post.slug]" class="post-link u-url u-uid p-name">{{ post.title }}</a>
         <span class="post-meta">
-          :: <time [attr.datetime]="post.date">{{ post.date | date: 'longDate' }}</time></span
+          :: <time class="dt-published" [attr.datetime]="post.date">{{ post.date | date: 'longDate' }}</time></span
         >
-        <p class="post-desc">{{ post.description }}</p>
+        <p class="post-desc p-summary">{{ post.description }}</p>
       </li>
     }
   </ul>

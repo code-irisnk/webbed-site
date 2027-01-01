@@ -20,6 +20,18 @@ describe('Blog posts', () => {
       const el = fixture.nativeElement as HTMLElement;
       expect(el.querySelectorAll('h1').length).toBe(1);
       expect(el.querySelector('article.post.h-entry')).not.toBeNull();
+      expect(el.querySelector('h1.p-name')).not.toBeNull();
+      expect(el.querySelector('p.p-summary')).not.toBeNull();
+      expect(el.querySelector('.e-content')).not.toBeNull();
+
+      const permalink = el.querySelector('a.u-url.u-uid');
+      expect(permalink).not.toBeNull();
+      expect(permalink?.getAttribute('href')).toBe(`https://irisnk.me/blog/${post.slug}/`);
+
+      const author = el.querySelector('a.p-author.h-card');
+      expect(author).not.toBeNull();
+      expect(author?.getAttribute('rel')).toBe('author');
+      expect(author?.getAttribute('href')).toBe('https://irisnk.me/');
 
       const time = el.querySelector('time.dt-published');
       expect(time).not.toBeNull();

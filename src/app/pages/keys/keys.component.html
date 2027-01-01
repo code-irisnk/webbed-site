@@ -1,23 +1,25 @@
-<section class="info center column">
+<section class="info center column h-card">
+  <a class="p-name u-url u-uid sr-only" href="https://irisnk.me/">Iris Nkrichronos</a>
   <section class="info">
     <h1 class="page-title">Keys</h1>
   </section>
   <section class="info">
     <ul class="dotted-list link-list">
       <li>
-        <span><strong>PGP</strong>:</span>
+        <span><strong>PGP v4</strong>:</span>
         <a
           href="https://keys.elrant.team/pks/v2/certs/by-vfingerprint/04/29aae731164afe97a2e8eca83fb89e8adb3d4bfc"
           rel="pgpkey authn"
           class="u-key">
-          v4 (ED25519) Public Key</a
-        >
-        -
+          ED25519 Public Key</a
+        ></li
+      ><li
+        ><span><strong>PGP v6</strong>:</span>
         <a
           href="https://keys.elrant.team/pks/v2/certs/by-vfingerprint/06/cf129eef1c96cc38e163f53b16f6e306bea28ef46755bb9b2a7c017b8c5dfecd"
           rel="pgpkey authn"
           class="u-key"
-          >v6 (ML-DSA-87) Public Key</a
+          >ML-DSA-87 Public Key</a
         >
       </li>
       <li>
@@ -33,11 +35,14 @@
 
   <hr />
   <h2 class="ssh-heading">SSH</h2>
-  <ul class="dotted-list">
+  <ul class="dotted-list link-list">
     @for (key of sshKeys; track key.name) {
-      <li class="key-item">
-        <strong class="key-name">{{ key.name }}</strong>
-        <code class="ssh-key" translate="no">{{ key.key }}</code>
+      <li>
+        <span
+          ><strong>{{ key.name }}</strong
+          >:</span
+        >
+        <a [href]="key.file" class="u-key">Public Key</a>
       </li>
     }
   </ul>

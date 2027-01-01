@@ -9,10 +9,7 @@ export function rewriteEnvironmentContent(envContent: string, commitShaShort: st
   if (/commitShaFull:\s*'[^']*'/.test(updated)) {
     updated = updated.replace(/commitShaFull:\s*'[^']*'/, `commitShaFull: '${commitShaFull}'`);
   } else {
-    updated = updated.replace(
-      /commitSha:\s*'[^']*'/,
-      (match) => `${match},\n  commitShaFull: '${commitShaFull}'`,
-    );
+    updated = updated.replace(/commitSha:\s*'[^']*'/, (match) => `${match},\n  commitShaFull: '${commitShaFull}'`);
   }
 
   return updated;
